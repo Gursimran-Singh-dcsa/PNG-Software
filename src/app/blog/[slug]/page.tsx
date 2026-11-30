@@ -7,6 +7,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitWords } from "@/components/ui/SplitWords";
 import { formatDate, getPost, posts, type Block } from "@/lib/posts";
+import { asset } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -103,6 +104,14 @@ function BlockView({ block }: { block: Block }) {
             </li>
           ))}
         </ul>
+      );
+    case "img":
+      return (
+        <figure className="my-10">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are unoptimized anyway */}
+          <img src={asset(block.src)} alt={block.alt} loading="lazy" className="w-full rounded-2xl border border-ink-200 shadow-lg shadow-brand-900/5" />
+          {block.caption && <figcaption className="mt-3 text-center text-sm text-ink-500">{block.caption}</figcaption>}
+        </figure>
       );
     case "quote":
       return (

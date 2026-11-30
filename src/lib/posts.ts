@@ -2,7 +2,8 @@ export type Block =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
   | { type: "ul"; items: string[] }
-  | { type: "quote"; text: string };
+  | { type: "quote"; text: string }
+  | { type: "img"; src: string; alt: string; caption?: string };
 
 export type Post = {
   slug: string;
@@ -16,6 +17,107 @@ export type Post = {
 };
 
 export const posts: Post[] = [
+  {
+    slug: "why-continuous-seo-matters",
+    title: "Why SEO is never “done”: what happened when one client stopped",
+    excerpt:
+      "Move Mate Relocations paused their SEO once the leads were rolling in. Six weeks later their Google clicks had collapsed. Here is what happened, why rankings slip, and what ongoing SEO actually involves.",
+    category: "SEO",
+    date: "2026-11-30",
+    readMinutes: 8,
+    author: "PNG Software SEO Team",
+    body: [
+      {
+        type: "p",
+        text: "It's one of the most common conversations we have. A client's website starts ranking, the phone starts ringing, and the reasonable-sounding question comes up: \"The site's working well now, so do we still need to keep paying for SEO?\" This autumn one of our clients, Move Mate Relocations NZ (movematerelocations.co.nz), answered that question for themselves. Their Google Search Console data tells the story better than we could.",
+      },
+      { type: "h2", text: "The story in one chart" },
+      {
+        type: "p",
+        text: "Move Mate Relocations is a removals company based in Te Kauwhata, Waikato, moving homes, offices and warehouses across Hamilton, Huntly, Auckland, Tauranga and intercity across New Zealand. Moving is a competitive local market: when someone searches \"movers Hamilton\" they call one of the first few names they see, so the difference between position 3 and position 13 is the difference between a booked job and silence.",
+      },
+      {
+        type: "img",
+        src: "/blog/move-mate-search-console-clicks.webp",
+        alt: "Google Search Console chart of daily clicks from late August to late November 2026: clicks rise while SEO is active, fall after it stops, and rise again once SEO work resumes.",
+        caption: "Daily clicks from Google for movematerelocations.co.nz, August to November 2026 (Google Search Console).",
+      },
+      {
+        type: "ul",
+        items: [
+          "Phase 1, rising (late August to end of September): we were actively working on the site. Daily clicks from Google climbed from a handful a day to around 60.",
+          "Phase 2, declining (October to early November): the site was performing well, so the client decided they no longer needed ongoing SEO and we stopped. Clicks actually kept climbing for another week or two, peaking near 70 a day, then slid steadily downwards.",
+          "The drop (early to mid November): by mid-November the site was getting fewer than 10 clicks on some days, lower than when we first started. That's when the client came back to us.",
+          "Phase 3, rising again (mid November onwards): within two weeks of restarting work, daily clicks were back up to around 40 and still climbing.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Notice the delay in Phase 2. SEO work has momentum: pages we'd improved kept gaining ground for a while after we stopped. That's exactly why stopping felt safe at the time. By the time the decline was obvious, it had been building for weeks, and the recovery started from a lower point than where the site had been.",
+      },
+      {
+        type: "quote",
+        text: "Rankings aren't something you buy once. They're a position you hold, against competitors who are still working on theirs.",
+      },
+      { type: "h2", text: "Why rankings don't stay put" },
+      {
+        type: "p",
+        text: "A website that ranks well today is ranking against today's competitors, today's search results and today's version of Google. All three keep moving.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Google changes constantly. Google says it made over 4,700 changes to Search in 2023, drawn from more than 700,000 experiments. Most are small, but together they reshuffle results week by week, plus several larger core updates every year.",
+          "Your competitors don't stop. Every other mover in Waikato and Auckland wants the same searches. When they publish better pages, earn more reviews or fix their site speed, they move up, and someone has to move down.",
+          "Content decays. Pages lose ground gradually as information goes out of date, newer pages target the same keywords, and what searchers want shifts. It happens page by page, over months, so it's easy to miss until traffic has already fallen.",
+          "Local signals need feeding. For local businesses, Google says results depend on relevance, distance and prominence, and that review count and score feed into prominence. A Google Business Profile that stops getting reviews, photos and updates slowly loses out to one that does.",
+          "Websites drift technically. Plugins update, pages get added, links break, images bloat and load times creep up. Small technical problems pile up quietly when nobody is checking.",
+        ],
+      },
+      { type: "h2", text: "What continuous SEO actually involves" },
+      {
+        type: "p",
+        text: "Ongoing SEO isn't repeating the same task every month. It's a cycle of checking what changed, fixing what slipped and building on what works. These are the techniques we use for clients like Move Mate.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Technical SEO: keeping every important page crawlable and indexed, the XML sitemap current, redirects and broken links fixed, and Core Web Vitals passing on mobile.",
+          "Keyword and intent research: tracking the searches that bring customers (\"house movers Hamilton\", \"office relocation Auckland\") and spotting new ones as demand changes through the year.",
+          "On-page optimisation: clear titles, meta descriptions, headings and internal links, so each page targets one search clearly and doesn't compete with the site's other pages.",
+          "Location and service pages: a genuinely useful page for each service and area the business covers, rather than one generic page trying to rank everywhere.",
+          "Fresh, helpful content: updating pages that are starting to slip, and publishing guides customers actually search for, such as moving checklists or what an intercity move costs.",
+          "Local SEO: an active Google Business Profile with accurate details, regular posts and photos, a steady flow of genuine reviews with replies, and consistent business details across NZ directories.",
+          "Links and mentions: earning links from local organisations, suppliers and partners, which is what Google means by prominence across the web.",
+          "Structured data: schema markup that tells search engines exactly what the business is, where it operates and what it offers.",
+          "Monitoring and reporting: watching Search Console every week so a drop is caught in days, not discovered six weeks later.",
+        ],
+      },
+      { type: "h2", text: "“Can't we just do SEO when we need it?”" },
+      {
+        type: "p",
+        text: "You can, but the Move Mate chart shows the cost. Stopping didn't hold the site at its peak; it gave back the gains and then some. Restarting meant rebuilding ground that a smaller monthly effort would have kept. It's a bit like going to the gym: stop, and you don't freeze at your best fitness, you slowly lose it, and getting it back is harder than keeping it.",
+      },
+      {
+        type: "p",
+        text: "There's also the hidden cost: every week of lower rankings is enquiries that went to a competitor instead. For a service business, a handful of lost jobs a month is usually worth far more than the SEO itself.",
+      },
+      { type: "h2", text: "If you're thinking about pausing SEO" },
+      {
+        type: "ul",
+        items: [
+          "Look at the trend, not this week. A site that is still climbing is often riding the momentum of earlier work.",
+          "Scale back rather than stop. A lighter maintenance plan covering monitoring, technical fixes, reviews and refreshing key pages protects most of what you've built.",
+          "Keep watching Search Console. If clicks or average position start sliding for more than a couple of weeks, act straight away.",
+          "Ask what your competitors are doing. If they're still investing, standing still means falling behind.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Move Mate Relocations is climbing again, and this time the plan is to keep it there. If your website's traffic has stalled or started to slide, or you'd like to protect the rankings you already have, talk to us. We'll show you what your own Search Console data says before recommending anything.",
+      },
+    ],
+  },
   {
     slug: "what-is-rag-and-why-your-business-needs-it",
     title: "What is RAG, and why does your business need it?",
