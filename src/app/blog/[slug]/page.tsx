@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     description: post.excerpt,
     path: `/blog/${post.slug}/`,
     article: { publishedTime: post.date, author: post.author, section: post.category },
+    image: { path: post.cover.share, alt: post.cover.alt },
   });
 }
 

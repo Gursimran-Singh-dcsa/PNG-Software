@@ -15,8 +15,8 @@ export type Post = {
   date: string; // ISO yyyy-mm-dd
   readMinutes: number;
   author: string;
-  /** Card image, a path under /public. */
-  cover: { src: string; alt: string };
+  /** Card image and its 1200×630 PNG for social share previews, both paths under /public. */
+  cover: { src: string; alt: string; share: string };
   body: Block[];
 };
 
@@ -30,7 +30,7 @@ export const posts: Post[] = [
     date: "2026-11-30",
     readMinutes: 8,
     author: "PNG Software SEO Team",
-    cover: { src: "/blog/move-mate-search-console-clicks.webp", alt: "Google Search Console chart showing daily clicks rising, falling after SEO stopped, and rising again" },
+    cover: { src: "/blog/move-mate-search-console-clicks.webp", alt: "Google Search Console chart showing daily clicks rising, falling after SEO stopped, and rising again", share: "/blog/og/why-continuous-seo-matters.png" },
     body: [
       {
         type: "p",
@@ -139,7 +139,7 @@ export const posts: Post[] = [
     date: "2026-09-28",
     readMinutes: 6,
     author: "PNG Software AI Team",
-    cover: { src: "/blog/covers/rag.svg", alt: "Illustration of documents feeding an AI answer with a citation" },
+    cover: { src: "/blog/covers/rag.svg", alt: "Illustration of documents feeding an AI answer with a citation", share: "/blog/og/what-is-rag-and-why-your-business-needs-it.png" },
     body: [
       {
         type: "p",
@@ -180,7 +180,7 @@ export const posts: Post[] = [
     date: "2026-09-12",
     readMinutes: 5,
     author: "PNG Software SEO Team",
-    cover: { src: "/blog/covers/technical-seo.svg", alt: "Illustration of a website checklist under a magnifying glass" },
+    cover: { src: "/blog/covers/technical-seo.svg", alt: "Illustration of a website checklist under a magnifying glass", share: "/blog/og/technical-seo-checklist-for-2026.png" },
     body: [
       {
         type: "p",
@@ -214,7 +214,7 @@ export const posts: Post[] = [
     date: "2026-08-30",
     readMinutes: 4,
     author: "PNG Software",
-    cover: { src: "/blog/covers/delivery.svg", alt: "Illustration of a project timeline with completed milestones" },
+    cover: { src: "/blog/covers/delivery.svg", alt: "Illustration of a project timeline with completed milestones", share: "/blog/og/how-we-deliver-projects-on-time.png" },
     body: [
       {
         type: "p",
@@ -245,7 +245,7 @@ export const posts: Post[] = [
     date: "2026-08-14",
     readMinutes: 5,
     author: "PNG Software Marketing Team",
-    cover: { src: "/blog/covers/landing.svg", alt: "Illustration of a landing page beside a rising conversion chart" },
+    cover: { src: "/blog/covers/landing.svg", alt: "Illustration of a landing page beside a rising conversion chart", share: "/blog/og/landing-pages-that-convert.png" },
     body: [
       {
         type: "p",
@@ -275,7 +275,7 @@ export const posts: Post[] = [
     date: "2026-07-25",
     readMinutes: 4,
     author: "PNG Software Web Team",
-    cover: { src: "/blog/covers/nextjs.svg", alt: "Illustration of code in a browser beside a performance gauge" },
+    cover: { src: "/blog/covers/nextjs.svg", alt: "Illustration of code in a browser beside a performance gauge", share: "/blog/og/why-nextjs-for-business-websites.png" },
     body: [
       {
         type: "p",
@@ -306,7 +306,7 @@ export const posts: Post[] = [
     date: "2026-07-08",
     readMinutes: 6,
     author: "PNG Software AI Team",
-    cover: { src: "/blog/covers/ai-coe.svg", alt: "Illustration of a central AI hub connected to teams" },
+    cover: { src: "/blog/covers/ai-coe.svg", alt: "Illustration of a central AI hub connected to teams", share: "/blog/og/building-an-ai-centre-of-excellence.png" },
     body: [
       {
         type: "p",

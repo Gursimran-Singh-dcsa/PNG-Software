@@ -9,6 +9,8 @@ type PageMeta = {
   /** Route path with trailing slash, e.g. "/about/". */
   path: string;
   article?: { publishedTime: string; author: string; section: string };
+  /** Page-specific share image (1200×630 PNG path under /public); defaults to the site-wide one. */
+  image?: { path: string; alt: string };
 };
 
 const shareImage = {
@@ -23,8 +25,9 @@ const shareImage = {
  * (Facebook, LinkedIn, WhatsApp, Pinterest) and Twitter/X card tags, so no page ships
  * with a missing tag. URLs are absolute and already include the GitHub Pages sub-path.
  */
-export function pageMetadata({ title, description, path, article }: PageMeta): Metadata {
+export function pageMetadata({ title, description, path, article, image }: PageMeta): Metadata {
   const url = `${site.url}${path}`;
+  const share = image ? { ...shareImage, url: `${site.url}${image.path}`, alt: image.alt } : shareImage;
   return {
     title: { absolute: title },
     description,
@@ -35,7 +38,7 @@ export function pageMetadata({ title, description, path, article }: PageMeta): M
       url,
       siteName: site.name,
       locale: "en_IN",
-      images: [shareImage],
+      images: [share],
       ...(article
         ? {
             type: "article",
@@ -49,7 +52,7 @@ export function pageMetadata({ title, description, path, article }: PageMeta): M
       card: "summary_large_image",
       title,
       description,
-      images: [{ url: shareImage.url, alt: shareImage.alt }],
+      images: [{ url: share.url, alt: share.alt }],
     },
   };
 }
