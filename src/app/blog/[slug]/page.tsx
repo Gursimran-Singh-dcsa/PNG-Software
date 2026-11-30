@@ -92,8 +92,19 @@ function BlockView({ block }: { block: Block }) {
   switch (block.type) {
     case "h2":
       return <h2 className="text-h3 pt-6 text-ink-900 sm:text-3xl">{block.text}</h2>;
-    case "p":
-      return <p className="text-body text-lg text-ink-700">{block.text}</p>;
+    case "p": {
+      const at = block.link ? block.text.indexOf(block.link.text) : -1;
+      if (!block.link || at < 0) return <p className="text-body text-lg text-ink-700">{block.text}</p>;
+      return (
+        <p className="text-body text-lg text-ink-700">
+          {block.text.slice(0, at)}
+          <a href={block.link.href} target="_blank" rel="noopener" className="font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-600">
+            {block.link.text}
+          </a>
+          {block.text.slice(at + block.link.text.length)}
+        </p>
+      );
+    }
     case "ul":
       return (
         <ul className="space-y-3">

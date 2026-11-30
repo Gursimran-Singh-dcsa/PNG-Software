@@ -1,5 +1,6 @@
 export type Block =
-  | { type: "p"; text: string }
+  /** `link` turns the first occurrence of its text into a link. */
+  | { type: "p"; text: string; link?: { text: string; href: string } }
   | { type: "h2"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "quote"; text: string }
@@ -39,6 +40,7 @@ export const posts: Post[] = [
       {
         type: "p",
         text: "Move Mate Relocations is a removals company based in Te Kauwhata, Waikato, moving homes, offices and warehouses across Hamilton, Huntly, Auckland, Tauranga and intercity across New Zealand. Moving is a competitive local market: when someone searches \"movers Hamilton\" they call one of the first few names they see, so the difference between position 3 and position 13 is the difference between a booked job and silence.",
+        link: { text: "Move Mate Relocations", href: "https://movematerelocations.co.nz" },
       },
       {
         type: "img",
