@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { formatDate, type Post } from "@/lib/posts";
+import { asset } from "@/lib/site";
 
 const tint: Record<Post["category"], string> = {
   AI: "from-brand-600 to-ink-950",
@@ -13,10 +14,13 @@ export function BlogCard({ post }: { post: Post }) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white transition duration-500 hover:-translate-y-1 hover:shadow-[0_24px_60px_-24px] hover:shadow-brand-600/30">
       <div className={`relative aspect-[16/9] overflow-hidden bg-gradient-to-br ${tint[post.category]}`}>
-        <div aria-hidden className="grid-bg absolute inset-0 transition-transform duration-700 group-hover:scale-110" />
-        <span aria-hidden className="absolute right-5 bottom-3 font-display text-7xl font-bold text-white/10 transition-transform duration-700 group-hover:-translate-y-2">
-          {post.category}
-        </span>
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are unoptimized anyway */}
+        <img
+          src={asset(post.cover.src)}
+          alt={post.cover.alt}
+          loading="lazy"
+          className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
         <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-brand-700">
           {post.category}
         </span>

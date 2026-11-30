@@ -3,7 +3,8 @@ export type Block =
   | { type: "h2"; text: string }
   | { type: "ul"; items: string[] }
   | { type: "quote"; text: string }
-  | { type: "img"; src: string; alt: string; caption?: string };
+  | { type: "img"; src: string; alt: string; caption?: string }
+  | { type: "credit"; text: string; name: string; href: string };
 
 export type Post = {
   slug: string;
@@ -13,6 +14,8 @@ export type Post = {
   date: string; // ISO yyyy-mm-dd
   readMinutes: number;
   author: string;
+  /** Card image, a path under /public. */
+  cover: { src: string; alt: string };
   body: Block[];
 };
 
@@ -26,6 +29,7 @@ export const posts: Post[] = [
     date: "2026-11-30",
     readMinutes: 8,
     author: "PNG Software SEO Team",
+    cover: { src: "/blog/move-mate-search-console-clicks.webp", alt: "Google Search Console chart showing daily clicks rising, falling after SEO stopped, and rising again" },
     body: [
       {
         type: "p",
@@ -113,6 +117,12 @@ export const posts: Post[] = [
         ],
       },
       {
+        type: "credit",
+        text: "The SEO work for Move Mate Relocations, before and after the pause, was led by",
+        name: "Gursimran Singh",
+        href: "https://gursimran.in",
+      },
+      {
         type: "p",
         text: "Move Mate Relocations is climbing again, and this time the plan is to keep it there. If your website's traffic has stalled or started to slide, or you'd like to protect the rankings you already have, talk to us. We'll show you what your own Search Console data says before recommending anything.",
       },
@@ -127,6 +137,7 @@ export const posts: Post[] = [
     date: "2026-09-28",
     readMinutes: 6,
     author: "PNG Software AI Team",
+    cover: { src: "/blog/covers/rag.svg", alt: "Illustration of documents feeding an AI answer with a citation" },
     body: [
       {
         type: "p",
@@ -167,6 +178,7 @@ export const posts: Post[] = [
     date: "2026-09-12",
     readMinutes: 5,
     author: "PNG Software SEO Team",
+    cover: { src: "/blog/covers/technical-seo.svg", alt: "Illustration of a website checklist under a magnifying glass" },
     body: [
       {
         type: "p",
@@ -200,6 +212,7 @@ export const posts: Post[] = [
     date: "2026-08-30",
     readMinutes: 4,
     author: "PNG Software",
+    cover: { src: "/blog/covers/delivery.svg", alt: "Illustration of a project timeline with completed milestones" },
     body: [
       {
         type: "p",
@@ -230,6 +243,7 @@ export const posts: Post[] = [
     date: "2026-08-14",
     readMinutes: 5,
     author: "PNG Software Marketing Team",
+    cover: { src: "/blog/covers/landing.svg", alt: "Illustration of a landing page beside a rising conversion chart" },
     body: [
       {
         type: "p",
@@ -259,6 +273,7 @@ export const posts: Post[] = [
     date: "2026-07-25",
     readMinutes: 4,
     author: "PNG Software Web Team",
+    cover: { src: "/blog/covers/nextjs.svg", alt: "Illustration of code in a browser beside a performance gauge" },
     body: [
       {
         type: "p",
@@ -289,6 +304,7 @@ export const posts: Post[] = [
     date: "2026-07-08",
     readMinutes: 6,
     author: "PNG Software AI Team",
+    cover: { src: "/blog/covers/ai-coe.svg", alt: "Illustration of a central AI hub connected to teams" },
     body: [
       {
         type: "p",

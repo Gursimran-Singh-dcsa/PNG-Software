@@ -113,6 +113,16 @@ function BlockView({ block }: { block: Block }) {
           {block.caption && <figcaption className="mt-3 text-center text-sm text-ink-500">{block.caption}</figcaption>}
         </figure>
       );
+    case "credit":
+      return (
+        <p className="rounded-2xl border border-ink-200 bg-ink-50 px-6 py-5 text-base text-ink-700">
+          {block.text}{" "}
+          <a href={block.href} target="_blank" rel="noopener" className="font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-600">
+            {block.name}
+          </a>
+          .
+        </p>
+      );
     case "quote":
       return (
         <blockquote className="my-10 border-l-4 border-brand-500 bg-brand-50 px-6 py-6 font-display text-xl leading-snug font-medium text-brand-900 sm:px-8 sm:text-2xl">
