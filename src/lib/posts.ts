@@ -1,7 +1,10 @@
 export type Block =
-  /** `link` turns the first occurrence of its text into a link. */
-  | { type: "p"; text: string; link?: { text: string; href: string } }
+  /** Each of `links` turns the first occurrence of its text into a link. */
+  | { type: "p"; text: string; links?: { text: string; href: string }[] }
   | { type: "h2"; text: string }
+  | { type: "h3"; text: string }
+  | { type: "code"; text: string }
+  | { type: "table"; head: string[]; rows: string[][] }
   | { type: "ul"; items: string[] }
   | { type: "quote"; text: string }
   | { type: "img"; src: string; alt: string; caption?: string }
@@ -15,12 +18,196 @@ export type Post = {
   date: string; // ISO yyyy-mm-dd
   readMinutes: number;
   author: string;
-  /** Card image and its 1200×630 PNG for social share previews, both paths under /public. */
+  /** Card image and its 1200×630 PNG for social share previews: paths under /public, or full URLs. */
   cover: { src: string; alt: string; share: string };
   body: Block[];
 };
 
 export const posts: Post[] = [
+  {
+    slug: "instagram-style-likes-on-a-static-website",
+    title: "How we added Instagram-style likes to a static website for $0",
+    excerpt: "A moving company's gallery needed shared like counts, with no server and no budget. Here's how we built it with Firebase in about 170 lines, and when the approach makes sense.",
+    category: "Web",
+    date: "2026-12-01",
+    readMinutes: 7,
+    author: "PNG Software Web Team",
+    cover: {
+      src: "https://gursimran.in/blog/covers/instagram-style-likes-static-site-firebase.png",
+      alt: "The Move Mate Relocations gallery next to an Instagram-style post page with a heart like button on a phone",
+      share: "https://gursimran.in/blog/covers/instagram-style-likes-static-site-firebase.png",
+    },
+    body: [
+      {
+        type: "p",
+        text: "Move Mate Relocations, a moving company in New Zealand, wanted visitors to be able to tap a heart on photos of their jobs and see how many other people had done the same. Simple enough on Instagram. Much less simple on a website that has no server, no database and no budget for either.",
+        links: [{ text: "Move Mate Relocations", href: "https://movematerelocations.co.nz" }],
+      },
+      {
+        type: "p",
+        text: "This feature was built by our lead developer, Gursimran Singh, who has written up the full technical story, code and all, on his own blog. This is our summary of what we built, why, and what it means for businesses with a static website.",
+        links: [
+          { text: "Gursimran Singh", href: "https://gursimran.in" },
+          {
+            text: "written up the full technical story",
+            href: "https://gursimran.in/blog/instagram-style-likes-static-site-firebase/",
+          },
+        ],
+      },
+      { type: "h2", text: "The challenge: a website with nowhere to store a number" },
+      {
+        type: "p",
+        text: "Move Mate's site is built with Next.js and exported as plain HTML pages hosted free on GitHub Pages. That makes it fast, cheap and secure, but it also means there is no back end. A like counter that every visitor shares has to live somewhere, and a static site has no somewhere.",
+      },
+      {
+        type: "p",
+        text: "The client had sent us real photos and a short video from their moves. We turned them into an Instagram-style gallery: round story highlights for each trip, a grid of posts, a page for every post that can be shared, and a heart with a visible like count. The brief for the likes was clear:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Cost nothing to run.",
+          "Be easy for a non-developer to check, correct or reset.",
+          "Need no server that we would have to host and maintain.",
+          "Feel like Instagram: instant, with a visible count and one like per person.",
+        ],
+      },
+      {
+        type: "img",
+        src: "https://gursimran.in/blog/images/instagram-likes-gallery.jpg",
+        alt: "The Move Mate Relocations gallery with round story highlights for each trip and a grid of job photos.",
+        caption: "The gallery on movematerelocations.co.nz: story highlights per trip and a grid of real job photos.",
+      },
+      { type: "h2", text: "The options we weighed" },
+      {
+        type: "table",
+        head: ["Option", "Good", "Not so good"],
+        rows: [
+          [
+            "Firebase Firestore",
+            "Free tier, no code to deploy, real access rules, counts editable in a console.",
+            "Tied to Google, and the rules have to be right because the key is public.",
+          ],
+          [
+            "Google Sheets with Apps Script",
+            "Very easy for anyone to read and edit.",
+            "Around a second per request, daily quotas, and no safe way to add to a count.",
+          ],
+          [
+            "Cloudflare Worker and database",
+            "Fast and flexible.",
+            "Needs code deployed and maintained, which breaks the no-server rule.",
+          ],
+          [
+            "Hosted Redis",
+            "Quick to set up.",
+            "Its access token would sit in the browser with little protection.",
+          ],
+          [
+            "Free public counter services",
+            "Zero setup.",
+            "No control, no guarantees and no protection against abuse.",
+          ],
+        ],
+      },
+      {
+        type: "p",
+        text: "Firebase's Cloud Firestore won. It was the only choice that needed nothing running on our side while still letting us decide exactly what a visitor is allowed to change.",
+      },
+      { type: "h2", text: "How it works, in plain terms" },
+      {
+        type: "p",
+        text: "Each photo post has a counter in Firestore, stored under the post's web address. Nothing has to be set up in advance: a counter appears the first time someone likes that post. The website talks to Firestore directly from the visitor's browser over its standard web interface, so we didn't even need Google's Firebase library. The whole like feature adds roughly 2 KB to the page.",
+      },
+      { type: "h3", text: "One request for all the counts" },
+      {
+        type: "p",
+        text: "When a page loads, it asks for every counter in a single request and shares the answer with every heart on the page, so a page with ten photos still makes one call.",
+      },
+      { type: "h3", text: "Likes that never get lost" },
+      {
+        type: "p",
+        text: "If two people tap the same heart at the same moment, a careless design can overwrite one of the likes. We avoid that by asking Firestore to add one on its side, rather than reading the number, adding one in the browser and writing it back. Every tap counts, however many arrive together.",
+      },
+      { type: "h3", text: "Instant, even on a slow connection" },
+      {
+        type: "p",
+        text: "Tapping the heart fills it and bumps the number straight away; the update to Firestore happens quietly in the background. The browser remembers which posts you've liked, so the heart stays red when you come back, and if the network fails the page keeps working. There are no accounts and no cookies.",
+      },
+      {
+        type: "img",
+        src: "https://gursimran.in/blog/images/instagram-likes-post-mobile.jpg",
+        alt: "An Instagram-style post page on a phone, with heart, comment and share icons below a job photo.",
+        caption: "Each post has its own shareable page with a heart, just like a social feed.",
+      },
+      { type: "h2", text: "Security: the rules do the guarding" },
+      {
+        type: "p",
+        text: "A Firebase web key is visible in the page by design. It identifies the project; it doesn't protect it. The protection comes from Firestore's security rules, which we wrote to allow exactly one thing: changing a like counter by one, up or down.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Anyone can read the counts.",
+          "A change can only add or remove a single like, and can't touch anything else.",
+          "A new counter can only start at one.",
+          "Counts stay between 0 and 100,000, and nothing can be deleted.",
+          "Every other part of the database is closed.",
+        ],
+      },
+      {
+        type: "p",
+        text: "We didn't take the rules on trust. Gursimran tried to break them against the live database: adding five likes at once, starting a counter at minus one, sneaking in an extra field and reading other data were all refused, while real likes and unlikes from the site went through.",
+      },
+      {
+        type: "p",
+        text: "One finding is worth passing on. Restricting the key to the client's website stopped it being used with other Google services, but in our testing it did not stop requests to Firestore from elsewhere. The lesson: restrict the key anyway, but treat the security rules as the real lock.",
+      },
+      { type: "h2", text: "What it cost, and the limits" },
+      {
+        type: "p",
+        text: "Nothing. Firebase's free Spark plan needs no billing account, and there is still no server to pay for. Each page view reads one record per liked post, so a busy gallery could eventually outgrow the free daily allowance. There are known fixes when that day comes, such as keeping all the counts in a single record.",
+      },
+      {
+        type: "p",
+        text: "It's important to be honest about what a free, anonymous counter can't do:",
+      },
+      {
+        type: "ul",
+        items: [
+          "The one-like-per-person rule lives in the visitor's browser. A private window, another device or a script can add more likes.",
+          "There's no rate limiting or bot protection yet, so counts could be pushed up, or down to zero.",
+          "Counts load just after the page appears and aren't part of the page's HTML, so they don't help search rankings.",
+          "Visitors' browsers contact Google directly, so Move Mate's privacy policy now explains what that involves.",
+        ],
+      },
+      { type: "h2", text: "When this approach makes sense" },
+      {
+        type: "p",
+        text: "For a small business gallery, likes are social proof rather than a vote, and nobody gains much from faking them. The trade-off is clearly worth it: zero cost, zero maintenance, and the worst case is an inflated heart count.",
+      },
+      {
+        type: "p",
+        text: "It's the wrong tool if likes decide money, rankings or votes, if one person really must mean one like (that needs proper sign-in), or if you expect hostile traffic. In those cases we'd add Firebase App Check, a rate-limiting layer or user accounts first.",
+      },
+      {
+        type: "quote",
+        text: "On a static site, the question isn't how to run a server. It's what the smallest safe place is to keep a number.",
+      },
+      { type: "h2", text: "Want something like this on your site?" },
+      {
+        type: "p",
+        text: "Static websites are fast, cheap and secure, and with the right building blocks they can still have interactive features like likes, polls or counters. Talk to us about adding them to yours, or read Gursimran's full write-up for the code and every detail.",
+        links: [
+          { text: "Talk to us", href: "/contact/" },
+          {
+            text: "Gursimran's full write-up",
+            href: "https://gursimran.in/blog/instagram-style-likes-static-site-firebase/",
+          },
+        ],
+      },
+    ],
+  },
   {
     slug: "why-continuous-seo-matters",
     title: "Why SEO is never “done”: what happened when one client stopped",
@@ -40,7 +227,7 @@ export const posts: Post[] = [
       {
         type: "p",
         text: "Move Mate Relocations is a removals company based in Te Kauwhata, Waikato, moving homes, offices and warehouses across Hamilton, Huntly, Auckland, Tauranga and intercity across New Zealand. Moving is a competitive local market: when someone searches \"movers Hamilton\" they call one of the first few names they see, so the difference between position 3 and position 13 is the difference between a booked job and silence.",
-        link: { text: "Move Mate Relocations", href: "https://movematerelocations.co.nz" },
+        links: [{ text: "Move Mate Relocations", href: "https://movematerelocations.co.nz" }],
       },
       {
         type: "img",

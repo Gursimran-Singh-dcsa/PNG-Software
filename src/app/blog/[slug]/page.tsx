@@ -89,23 +89,73 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   );
 }
 
+const linkClass = "font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-600";
+
+/** Turns the first occurrence of each link's text into a link: on-site paths via Link, others in a new tab. */
+function linkify(text: string, links: { text: string; href: string }[]) {
+  const parts: React.ReactNode[] = [];
+  let rest = text;
+  for (const l of links) {
+    const at = rest.indexOf(l.text);
+    if (at < 0) continue;
+    parts.push(rest.slice(0, at));
+    parts.push(
+      l.href.startsWith("/") ? (
+        <Link key={l.href} href={l.href} className={linkClass}>
+          {l.text}
+        </Link>
+      ) : (
+        <a key={l.href} href={l.href} target="_blank" rel="noopener" className={linkClass}>
+          {l.text}
+        </a>
+      ),
+    );
+    rest = rest.slice(at + l.text.length);
+  }
+  return [...parts, rest];
+}
+
 function BlockView({ block }: { block: Block }) {
   switch (block.type) {
     case "h2":
       return <h2 className="text-h3 pt-6 text-ink-900 sm:text-3xl">{block.text}</h2>;
-    case "p": {
-      const at = block.link ? block.text.indexOf(block.link.text) : -1;
-      if (!block.link || at < 0) return <p className="text-body text-lg text-ink-700">{block.text}</p>;
+    case "h3":
+      return <h3 className="pt-2 font-display text-xl font-semibold text-ink-900 sm:text-2xl">{block.text}</h3>;
+    case "p":
+      return <p className="text-body text-lg text-ink-700">{linkify(block.text, block.links ?? [])}</p>;
+    case "code":
       return (
-        <p className="text-body text-lg text-ink-700">
-          {block.text.slice(0, at)}
-          <a href={block.link.href} target="_blank" rel="noopener" className="font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-600">
-            {block.link.text}
-          </a>
-          {block.text.slice(at + block.link.text.length)}
-        </p>
+        <pre className="overflow-x-auto rounded-2xl bg-ink-950 p-5 text-sm leading-relaxed text-ink-100 sm:p-6">
+          <code>{block.text}</code>
+        </pre>
       );
-    }
+    case "table":
+      return (
+        <div className="overflow-x-auto rounded-2xl border border-ink-200">
+          <table className="w-full min-w-[560px] text-left text-base">
+            <thead className="bg-ink-50 text-ink-900">
+              <tr>
+                {block.head.map((h) => (
+                  <th key={h} className="px-4 py-3 font-semibold">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-ink-200 text-ink-700">
+              {block.rows.map((row) => (
+                <tr key={row[0]}>
+                  {row.map((cell, i) => (
+                    <td key={i} className={`px-4 py-3 align-top ${i === 0 ? "font-medium text-ink-900" : ""}`}>
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
     case "ul":
       return (
         <ul className="space-y-3">

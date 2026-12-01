@@ -9,7 +9,7 @@ type PageMeta = {
   /** Route path with trailing slash, e.g. "/about/". */
   path: string;
   article?: { publishedTime: string; author: string; section: string };
-  /** Page-specific share image (1200×630 PNG path under /public); defaults to the site-wide one. */
+  /** Page-specific share image (1200×630 PNG path under /public, or a full URL); defaults to the site-wide one. */
   image?: { path: string; alt: string };
 };
 
@@ -27,7 +27,9 @@ const shareImage = {
  */
 export function pageMetadata({ title, description, path, article, image }: PageMeta): Metadata {
   const url = `${site.url}${path}`;
-  const share = image ? { ...shareImage, url: `${site.url}${image.path}`, alt: image.alt } : shareImage;
+  const share = image
+    ? { ...shareImage, url: /^https?:/.test(image.path) ? image.path : `${site.url}${image.path}`, alt: image.alt }
+    : shareImage;
   return {
     title: { absolute: title },
     description,
